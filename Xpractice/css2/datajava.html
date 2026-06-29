@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+select{appearance:none;
+border:1px solid black;
+border-style:hidden;
+margin-left:5px;
+}
+</style>
+</head>
+<body>
+ No.<select id="box1">
+    <option value="1">1</option>
+    <option value="2">2</option>
+	<option value="3">3</option>
+  </select><br><bR>
+  Items:<select id="box2">
+    <option value="1">Cars</option>
+    <option value="2">TV</option>
+	<option value="3">Furniture</option>
+  </select><br><br>
+ Quantity:<select id="box3">
+    <option value="1">589</option>
+    <option value="2">857</option>
+	<option value="3">8509</option>
+  </select><br><br>
+ Net Amount:<select id="box4">
+    <option value="1">3.8B $</option>
+    <option value="2">50M $</option>
+	<option value="3">300M $</option>
+  </select><br><br>
+ Profit Price:<select id="box5">
+    <option value="1">1B $</option>
+    <option value="2">3.79M $</option>
+	<option value="3">67M $</option>
+  </select><br><br>
+<script type='text/javascript'>
+
+document.getElementById("box1").onchange = function(){
+    document.getElementById("box2").value = document.getElementById("box3").value= document.getElementById("box4").value= document.getElementById("box5").value=this.value;
+};
+
+</script>
+</body>
+</html>

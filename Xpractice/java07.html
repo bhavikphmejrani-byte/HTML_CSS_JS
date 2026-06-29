@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>java07</title>
+</head>
+<body>
+    <script>
+        let x = 5;
+        let y = 2;
+        let z = x + y;
+        let br = "<br />";
+        let a = (100 + 50) * z
+        document.write(a);
+        document.write(br);
+
+
+        // string addition
+
+        let text1 = "john";
+        let text2 = "doe";
+        let text3 = text1 + "" + text2;
+        document.write(text3 += " is a good guy.");
+        document.write(br);
+        document.write(text3);
+        document.write(br);
+
+        // adding 2 numbers/number and string
+
+        var p,q,s;
+        p = 5 + 5
+        document.write(p);
+        document.write(br);
+        q = "5" + 5
+        document.write(q);
+        document.write(br);
+        r = "Hello" + 5
+        document.write(r);
+        document.write(br);
+
+        // comparison operators
+        document.write(p>2);
+        document.write(br);
+
+        // string comparison operators
+        p="b";
+        q="A";
+        document.write(p<q);
+        document.write(br);
+
+        // &&= op
+
+        p= true;
+        q= p&&= 10;
+        document.write(q);
+        document.write(br);
+
+        p= false;
+        q= p&&= 10;
+        document.write(q);
+        document.write(br);
+
+        p= 1;
+        q= p&&= 10;
+        document.write(q);
+        document.write(br);
+
+        p= 0;
+        q= p&&= 10;
+        document.write(q);
+        document.write(br);
+
+        p= undefined;
+        q= p&&= 10;
+        document.write(q);
+        document.write(br);
+
+        p= null;
+        q= p&&= 10;
+        document.write(q);
+        document.write(br);
+
+        // ||= op
+
+        p= true;
+        q= p||= 10;
+        document.write(q);
+        document.write(br);
+
+        p= false;
+        q= p||= 10;
+        document.write(q);
+        document.write(br);
+
+        p= 1;
+        q= p||= 10;
+        document.write(q);
+        document.write(br);
+
+        p= 0;
+        q= p||= 10;
+        document.write(q);
+        document.write(br);
+
+        p= undefined;
+        q= p||= 10;
+        document.write(q);
+        document.write(br);
+
+        p= null;
+        q= p||= 10;
+        document.write(q);
+        document.write(br);
+
+        document.write(br);
+
+        // ??=
+        var t;
+        document.write(t ??= 10);
+        document.write(br);
+        t = 0;
+        document.write(t ??= 10);
+        document.write(br);
+        t = null;
+        document.write(t ??= 10);
+        document.write(br);
+        t = undefined;
+        document.write(t ??= 10);
+        document.write(br);
+        t = 20;
+        document.write(t ??= 10);
+        document.write(br);
+
+        // spread op => ...
+
+        p="12345";
+        let min = Math.min(...p);
+        let max = Math.max(...p);
+        document.write(min);
+        document.write(br);
+        document.write(max);
+        document.write(br);
+
+        // if statements
+        p=12;
+        if (p<18) text = "Hello";
+        document.write(text);
+        document.write(br);
+        if (p>13) document.write("Good");
+        document.write(br);
+        if (p<13) document.write("Morning");
+        document.write(br);
+
+        q=13;
+        if (p<q) document.write(p<q);
+        document.write(br);
+
+        // comparing strings and numbers: strings conv. to numbers
+        document.write("p=12");
+        document.write(br);
+        if (p<13) document.write("p>13" + " " + (p<13));
+        document.write(br);
+        if (p<"13") document.write("p> stlef 13 strig" + " " + (p<"13"));
+        document.write(br);
+        document.write("p> stlef John strig" + " " + (p>"John"));
+        document.write(br);
+        document.write("p< stlef John strig" + " " + (p<"John"));
+        document.write(br);
+        document.write("p == stlef John strig" + " " + (p == "John"));
+        document.write(br);
+        document.write(br);
+        p="2";
+        document.write("p=stleft 2 strig")
+        document.write(br);
+        document.write("p> stleft 13 strig" + " " + (p>"13"));
+        document.write(br);
+        document.write("p > stleft 13 strig" + " " + (p<"13"));
+        document.write(br);
+        document.write("p == stleft 13 strig" + " " + (p=="13"));
+        document.write(br);
+
+        // input
+
+        age = Number(age);
+        if(isNaN(age)){
+            votable = "Inout is not a number"
+        }
+        else{
+            votable = (age < 18) ? "Too Young" : "Old Enough";
+        }
+
+    </script>
+</body>
+</html>

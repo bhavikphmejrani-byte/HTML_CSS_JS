@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/css/bootstrap.min.css" integrity="sha384-rwoIResjU2yc3z8GV/NPeZWAv56rSmLldC3R/AZzGRnGxQQKnKkoFVhFQhNUwEyJ" crossorigin="anonymous">
+</head>
+<body>
+  <div class="container">
+  <p class="lead">Please Choose one in the following</p>
+ <form>
+<select class="custom-select" id="select">
+  <option class="active">Choose one...</option>
+<option>Boots</option>
+<option>Socks</option>
+<option>tie</option>
+</select>
+  </form><br>
+<p id="show" class="lead">
+
+</p>
+  </div>
+
+<script> 
+var show = document.getElementById("show");
+var select = document.getElementById("select");
+if(select == "Boots"){
+  var newContent = document.createTextNode("You selected Boots");
+  show.appendChild(newContent);
+}
+else if(select == "Socks"){
+  var newContent2 = document.createTextNode("You selected Socks");
+  show.appendChild(newContent2);
+}
+else if(select == "tie"){
+  var newContent2 = document.createTextNode("You selected Tie");
+  show.appendChild(newContent2);
+}
+ 
+</script>  
+</body>
+</html>

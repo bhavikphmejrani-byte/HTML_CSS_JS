@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cssx17</title>
+    <style>
+        #borderimg{
+            border: 10px solid transparent;
+            padding: 15px;
+            border-image: url(images.jfif) 10 round;
+        }
+    </style>
+</head>
+<body>
+    <h1>The border-image property</h1>
+    <p>Here, the middle sections of the image are repeated to create the border:</p>
+    <p id="borderimg">border-image: url(images.jfif) 30 round;</p>
+    <p>Here is the originaal image</p>
+    <img src="images.jfif" alt="">
+</body>
+</html>

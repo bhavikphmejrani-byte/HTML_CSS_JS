@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation3</title>
+    <style>
+        .p1{
+            width: 1000px;
+            height: 50px;
+            background: blue;
+            border-radius: 100px;
+            position: relative;
+            animation: example 1.99s;
+            animation-fill-mode: forwards;
+        }
+        @keyframes example{
+            from{ left: 1000px;}
+            to{ left: 200px; background-color: #ffa07a;}
+        }
+        .p2{
+            color: #fff;
+            text-align: center;
+            text-shadow: 3px 3px 5px red;
+        }
+        .p3{
+            text-shadow: 2px 2px 3px red;
+            text-transform: capitalize;
+            font-size: 40px;
+            margin: 2px 60px;
+        }
+        .p3:hover{
+            color: blue;
+        }
+        .p4{
+            text-shadow: 2px 2px 3px red;
+            text-transform: capitalize;
+            text-decoration: underline;
+            font-size: 40px;
+            margin: -55px 3800px;
+        }
+        .p5{
+            text-shadow: 2px 2px 3px red;
+            text-transform: capitalize;
+            text-decoration: underline;
+            font-size: 40px;
+            margin: 10px 750px;
+        }
+        .p6{
+            text-shadow: 2px 2px 3px red;
+            text-transform: capitalize;
+            text-decoration: underline;
+            font-size: 40px;
+            margin: -60px 1100px;
+        }
+        .p6:hover{
+            color: blue;
+            background-color: silver;
+        }
+    </style>
+</head>
+<body>
+    <div class="p1">
+        <h1 class="p2">
+            ! welcome to my home page !
+        </h1>
+    </div>
+    <marquee><font size="5px">Hello user...!</font></marquee>
+    <p class="p3">Home</p>
+    <p class="p4">About</p>
+    <p class="p5">Help</p>
+    <p class="p6">Profile</p>
+</body>
+</html>

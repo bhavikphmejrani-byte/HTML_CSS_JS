@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>3D DNA Helix</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  background:radial-gradient(circle at center, #0a0f1f, #000);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  perspective:1200px;
+  font-family:sans-serif;
+}
+
+/* Container */
+.dna{
+  position:relative;
+  width:300px;
+  height:600px;
+  transform-style:preserve-3d;
+  animation:rotateDNA 15s linear infinite;
+}
+
+@keyframes rotateDNA{
+  from{ transform:rotateY(0deg); }
+  to{ transform:rotateY(360deg); }
+}
+
+/* Each step */
+.step{
+  position:absolute;
+  left:50%;
+  transform-style:preserve-3d;
+}
+
+/* Spheres (nucleotides) */
+.dot{
+  position:absolute;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  box-shadow:0 0 15px currentColor;
+}
+
+/* Base pair connection */
+.link{
+  position:absolute;
+  width:120px;
+  height:3px;
+  background:linear-gradient(90deg,#00f5ff,#ff00cc);
+  top:8px;
+  left:-60px;
+  transform-origin:center;
+}
+
+/* Generate 20 steps */
+</style>
+</head>
+<body>
+
+<div class="dna">
+
+  <!-- Repeat manually for smooth helix -->
+  <!-- You can increase steps for denser DNA -->
+
+  <script>
+  </script>
+
+</div>
+
+<script>
+/* Generate DNA steps dynamically */
+const dna = document.querySelector('.dna');
+const steps = 30;
+
+for(let i=0;i<steps;i++){
+  const step = document.createElement('div');
+  step.className = 'step';
+
+  const angle = i * 20;
+  const y = i * 18;
+
+  step.style.transform = `
+    translateY(${y}px)
+    rotateY(${angle}deg)
+  `;
+
+  const leftDot = document.createElement('div');
+  leftDot.className = 'dot';
+  leftDot.style.left = '-60px';
+  leftDot.style.background = '#00f5ff';
+  leftDot.style.color = '#00f5ff';
+
+  const rightDot = document.createElement('div');
+  rightDot.className = 'dot';
+  rightDot.style.left = '60px';
+  rightDot.style.background = '#ff00cc';
+  rightDot.style.color = '#ff00cc';
+
+  const link = document.createElement('div');
+  link.className = 'link';
+
+  step.appendChild(leftDot);
+  step.appendChild(link);
+  step.appendChild(rightDot);
+
+  dna.appendChild(step);
+}
+</script>
+
+</body>
+</html>

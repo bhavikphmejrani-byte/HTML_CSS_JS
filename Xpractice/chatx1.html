@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Neon Pulse Loader</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #0f0f1a;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+    }
+
+    .loader {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        position: relative;
+        animation: rotate 2s linear infinite;
+    }
+
+    .loader::before,
+    .loader::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 4px solid transparent;
+    }
+
+    .loader::before {
+        border-top: 4px solid #00f5ff;
+        box-shadow: 0 0 20px #00f5ff;
+    }
+
+    .loader::after {
+        border-bottom: 4px solid #ff00c8;
+        box-shadow: 0 0 20px #ff00c8;
+        animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes rotate {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    @keyframes pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.6; transform: scale(1.1); }
+    }
+
+    h1 {
+        position: absolute;
+        bottom: 40px;
+        color: #ffffffaa;
+        font-weight: 300;
+        letter-spacing: 4px;
+    }
+</style>
+</head>
+<body>
+
+<div class="loader"></div>
+<h1>LOADING</h1>
+
+</body>
+</html>

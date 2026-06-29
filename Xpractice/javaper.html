@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaPer</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .container{
+            background-color: #fff;
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        input{
+            width: 80%;
+            padding: 8px;
+            margin: 5px 0px;
+        }
+        button{
+            padding: 8px 15px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        #result{
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Marks Calculator</h2>
+        <input type="number" id="m1" placeholder="Sub. 1 Marks:">
+        <input type="number" id="m2" placeholder="Sub. 2 Marks:">
+        <input type="number" id="m3" placeholder="Sub. 3 Marks:">
+        <input type="number" id="m4" placeholder="Sub. 4 Marks:">
+        <input type="number" id="m5" placeholder="Sub. 5 Marks:">
+        
+        <button onclick="calculate()">Calculate</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function calculate() {
+            let m1 = Number(document.getElementById("m1").value) || 0;
+            let m2 = Number(document.getElementById("m2").value) || 0;
+            let m3 = Number(document.getElementById("m3").value) || 0;
+            let m4 = Number(document.getElementById("m4").value) || 0;
+            let m5 = Number(document.getElementById("m5").value) || 0;
+
+            let total = m1 + m2 + m3 + m4 + m5;
+            let percentage = total / 5;
+
+             document.getElementById('result').innerHTML =
+                "Total Marks: " + total + "<br>" +
+                "Percentage: " + percentage.toFixed(2) + "%";
+
+        }
+    </script>
+</body>
+</html>

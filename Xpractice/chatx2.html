@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ultimate CSS Animation</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #000000);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Animated background gradient */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating blobs */
+.blob {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(45deg, #ff00cc, #3333ff);
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: float 8s ease-in-out infinite alternate;
+    opacity: 0.6;
+}
+
+.blob:nth-child(1) {
+    top: -100px;
+    left: -100px;
+}
+
+.blob:nth-child(2) {
+    bottom: -100px;
+    right: -100px;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) scale(1); }
+    100% { transform: translateY(60px) scale(1.2); }
+}
+
+/* Glass card */
+.card {
+    position: relative;
+    width: 320px;
+    padding: 40px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+    color: white;
+    animation: floatCard 6s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.card h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+/* Glowing button */
+.button {
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: white;
+    background: linear-gradient(90deg, #ff00cc, #3333ff);
+    background-size: 200%;
+    transition: 0.5s;
+    box-shadow: 0 0 20px rgba(255, 0, 204, 0.6);
+}
+
+.button:hover {
+    background-position: right;
+    box-shadow: 0 0 40px rgba(51, 51, 255, 0.9);
+    transform: scale(1.1);
+}
+</style>
+</head>
+<body>
+
+<div class="blob"></div>
+<div class="blob"></div>
+
+<div class="card">
+    <h1>Next Level Animation</h1>
+    <button class="button">Explore</button>
+</div>
+
+</body>
+</html>

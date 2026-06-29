@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mood Color Journal</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        transition: background 0.5s ease;
+        background: #f4f4f4;
+    }
+
+    .container {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        width: 350px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+        margin-top: 0;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        background: #333;
+        color: white;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #555;
+    }
+
+    .history {
+        margin-top: 15px;
+        font-size: 14px;
+        max-height: 120px;
+        overflow-y: auto;
+    }
+
+    .entry {
+        margin-bottom: 5px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Mood Color Journal</h2>
+    <input type="text" id="moodInput" placeholder="How are you feeling?">
+    <button onclick="analyzeMood()">Submit</button>
+    <div class="history" id="history"></div>
+</div>
+
+<script>
+let moodHistory = [];
+
+function analyzeMood() {
+    const input = document.getElementById("moodInput");
+    const text = input.value.toLowerCase();
+
+    if (text.trim() === "") return;
+
+    let moodColor = "#cccccc";
+    let moodLabel = "Neutral 😐";
+
+    if (text.includes("happy") || text.includes("excited") || text.includes("great")) {
+        moodColor = "#ffd54f";
+        moodLabel = "Happy 😊";
+    } 
+    else if (text.includes("sad") || text.includes("down") || text.includes("tired")) {
+        moodColor = "#64b5f6";
+        moodLabel = "Sad 😔";
+    } 
+    else if (text.includes("angry") || text.includes("frustrated")) {
+        moodColor = "#e57373";
+        moodLabel = "Angry 😡";
+    } 
+    else if (text.includes("calm") || text.includes("peaceful")) {
+        moodColor = "#81c784";
+        moodLabel = "Calm 🌿";
+    }
+
+    document.body.style.background = moodColor;
+
+    const entry = moodLabel + " — \"" + input.value + "\"";
+    moodHistory.push(entry);
+
+    displayHistory();
+
+    input.value = "";
+}
+
+function displayHistory() {
+    const historyDiv = document.getElementById("history");
+    historyDiv.innerHTML = "";
+
+    moodHistory.forEach(function(item) {
+        const div = document.createElement("div");
+        div.className = "entry";
+        div.textContent = item;
+        historyDiv.appendChild(div);
+    });
+}
+</script>
+
+</body>
+</html>

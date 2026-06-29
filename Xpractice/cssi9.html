@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cssi9</title>
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+        div.gallery{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+        }
+        div.gallery-item{
+            margin: 5px;
+            border: 1px solid #ccc;
+            width: calc(25% - 20px);
+        }
+        div.gallery-item img{
+            width: 100%;
+            height: auto;
+        }
+        div.gallery-item div.desc{
+            padding: 15px;
+            text-align: center;
+        }
+        @media only screen and (max-width: 768px){
+            div.gallery-item{
+                width: calc(50% - 20px);
+            }
+        }
+        @media only screen and (max-width: 480px){
+            div.gallery-item{
+                width: calc(100% - 20px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2>Responsive Image Gallery</h2>
+    <h4>Resize the browser window to see the effect!</h4>
+    <div class="gallery">
+        <div class="gallery-item">
+            <a href="images.jfif" target="_blank">
+                <img src="images.jfif" alt="forest" width="600" height="400">
+            </a>
+            <div class="desc">Forest</div>
+        </div>
+        <div class="gallery-item">
+            <a href="images.png" target="_blank">
+                <img src="images.png" alt="bg" width="600" height="400">
+            </a>
+            <div class="desc">bg</div>
+        </div>
+        <div class="gallery-item">
+            <a href="home.png" target="_blank">
+                <img src="home.png" alt="aunty" width="600" height="400">
+            </a>
+            <div class="desc">Aunty</div>
+        </div>
+        <div class="gallery-item">
+            <a href="dna.png" target="_blank">
+                <img src="dna.png" alt="dna" width="600" height="400">
+            </a>
+            <div class="desc">DNA</div>
+        </div>
+    </div>
+    <p>Here we use media queries to re-arrange the images on different scren sizes:</p>
+    <ul>
+        <li>If the screen size is larger than 768px wide - show four images side by side.</li>
+        <li>If the screen size is smaller than 768px wide - show two images side by side.</li>
+        <li>If the screen size is smaller than 480px wide - stack the images vertically (100%).</li>
+    </ul>
+    <p><strong>Tip:</strong>You will learn more about media queries in our CSS Tutorial.</p>
+</body>
+</html>

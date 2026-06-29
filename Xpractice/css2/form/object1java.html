@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Using the <i>value</i> property</h2>
+   <p>Select an car details:
+    <select id="s1">
+         <option value="Ford Raptor">Name</option>
+         <option value="F150">Model</option>
+         <option value="850KG">Weight</option>
+		 <option value="White">Color</option>
+		 <option value="75 Lakh +">Price</option>
+    </select>
+</p>
+   <p>/---
+      <span class="op"></span>
+   </p>
+<button onclick="selOpt()">Show details </button>
+<script>
+function selOpt() {
+         selEl = document.querySelector('#s1');
+         op = selEl.value;
+         document.querySelector('.op').textContent = op;
+      }
+</script>
+</body>
+</html>

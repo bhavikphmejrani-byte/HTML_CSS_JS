@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>javafunc4</title>
+</head>
+<body>
+    <p>Fahrenheit to Celsius: <input type="number" id="n"></p>
+    <button onclick="conv()">Convert</button>
+    <p id="n1"></p>
+
+    <script>
+        
+        function conv(){
+            let x = document.getElementById('n').value;
+            document.getElementById('n1').innerHTML = (x-32)*(5/9);
+            function cel(a){
+                return "fahren"+a;
+            }
+            document.write((x-32)*(5/9) + " " + cel("heit"));
+        }
+        
+        
+    </script>
+</body>
+</html>

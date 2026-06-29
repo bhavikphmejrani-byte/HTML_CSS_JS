@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation1</title>
+    <style>
+        div{
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            animation: mymove;
+            animation-duration: 4s;
+        }
+        @keyframes mymove{
+            from{top: 0px;}
+            to{top: 200px; background-color: blue;}
+        }
+    </style>
+</head>
+<body>
+    <h1>CSS Animation</h1>
+    <div></div>
+    <p><b>Note: </b>When an animation is finisheed, it goes back to its original style.</p>
+</body>
+</html>

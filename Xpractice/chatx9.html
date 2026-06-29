@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Quantum DNA Lab</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  perspective:1400px;
+  font-family:Segoe UI, sans-serif;
+  color:white;
+}
+
+/* 🌌 Spinning Galaxy */
+.galaxy{
+  position:absolute;
+  width:1200px;
+  height:1200px;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at center,#1a0033 0%,black 70%),
+    repeating-conic-gradient(from 0deg,#ff00cc22 0deg 10deg,#00f5ff22 10deg 20deg);
+  filter:blur(40px);
+  animation:spinGalaxy 60s linear infinite;
+  opacity:.6;
+}
+@keyframes spinGalaxy{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+
+/* 🌊 Liquid distortion overlay */
+.liquid{
+  position:absolute;
+  width:200%;
+  height:200%;
+  background:radial-gradient(circle at 30% 40%,#00f5ff22,transparent 40%);
+  animation:liquidMove 8s ease-in-out infinite alternate;
+}
+@keyframes liquidMove{
+  from{transform:translateX(-50px) translateY(-30px)}
+  to{transform:translateX(50px) translateY(30px)}
+}
+
+/* 🧬 DNA container */
+.dna{
+  position:relative;
+  width:300px;
+  height:600px;
+  transform-style:preserve-3d;
+  transition:transform .2s ease;
+}
+
+/* Each step */
+.step{
+  position:absolute;
+  left:50%;
+  transform-style:preserve-3d;
+}
+
+/* Nucleotides */
+.dot{
+  position:absolute;
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  box-shadow:0 0 12px currentColor;
+}
+
+/* Base pair link */
+.link{
+  position:absolute;
+  width:120px;
+  height:3px;
+  top:6px;
+  left:-60px;
+  background:currentColor;
+  box-shadow:0 0 10px currentColor;
+}
+
+/* ⚡ Electric pulse */
+.pulse{
+  position:absolute;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:white;
+  box-shadow:0 0 15px white;
+  animation:travel 3s linear infinite;
+}
+@keyframes travel{
+  from{transform:translateY(0)}
+  to{transform:translateY(600px)}
+}
+
+/* 🔬 Futuristic Lab UI */
+.ui{
+  position:absolute;
+  bottom:40px;
+  width:500px;
+  padding:20px;
+  border-radius:15px;
+  background:rgba(255,255,255,.05);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.2);
+  text-align:center;
+  letter-spacing:2px;
+}
+
+.ui h1{
+  font-size:20px;
+  margin-bottom:10px;
+  background:linear-gradient(90deg,#ff00cc,#00f5ff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+</style>
+</head>
+<body>
+
+<div class="galaxy"></div>
+<div class="liquid"></div>
+
+<div class="dna" id="dna"></div>
+<div class="pulse"></div>
+
+<div class="ui">
+  <h1>GENETIC REACTOR ACTIVE</h1>
+  <p>A–T / C–G pairing simulation • Quantum Bio Lab</p>
+</div>
+
+<script>
+const dna = document.getElementById('dna');
+const steps = 40;
+
+const pairs = [
+  {left:"#00f5ff", right:"#ff00cc"}, // A-T
+  {left:"#ffcc00", right:"#00ff99"}  // C-G
+];
+
+for(let i=0;i<steps;i++){
+  const step = document.createElement('div');
+  step.className='step';
+
+  const angle = i*18;
+  const y = i*15;
+
+  step.style.transform=`translateY(${y}px) rotateY(${angle}deg)`;
+
+  const pair = pairs[i%2];
+
+  const left=document.createElement('div');
+  left.className='dot';
+  left.style.left='-60px';
+  left.style.background=pair.left;
+  left.style.color=pair.left;
+
+  const right=document.createElement('div');
+  right.className='dot';
+  right.style.left='60px';
+  right.style.background=pair.right;
+  right.style.color=pair.right;
+
+  const link=document.createElement('div');
+  link.className='link';
+  link.style.color=pair.left;
+
+  step.appendChild(left);
+  step.appendChild(link);
+  step.appendChild(right);
+  dna.appendChild(step);
+}
+
+/* 🎮 Mouse Controlled Rotation */
+document.addEventListener('mousemove',(e)=>{
+  const x = (e.clientX/window.innerWidth - 0.5)*60;
+  const y = (e.clientY/window.innerHeight - 0.5)*60;
+  dna.style.transform=`rotateY(${x}deg) rotateX(${-y}deg)`;
+});
+</script>
+
+</body>
+</html>

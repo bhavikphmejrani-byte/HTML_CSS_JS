@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>javaevenodd</title>
+</head>
+<body>
+    <p>Enter a: <input type="number" id="n1"></p>
+    <button onclick="odev()">Even or Odd </button>
+    <input type="text" id="n">
+    <script>
+        
+        function odev(){
+
+            let a = document.getElementById('n1').value;
+
+            if (a==0 || a==1){
+                document.getElementById('n').value = "Neither";
+            }
+            else if (a%2==0){
+                document.getElementById('n').value = "Even";
+            }
+            else{
+                document.getElementById('n').value = "Odd";
+            }
+        }
+        
+    </script>
+</body>
+</html>

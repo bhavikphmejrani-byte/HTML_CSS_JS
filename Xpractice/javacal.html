@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Javacal</title>
+    <style>
+        body{
+            background-color: beige;
+            place-items: center;
+        }
+        .container{
+            background-color: #f2f2f2;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 1rem;
+            border: 1px solid black;
+            border-radius: 5%;
+        }
+        button{
+            margin: 1rem;
+        }
+        #ans{
+            
+            background-color: rgb(125, 125, 211);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h3>Calculator</h3>
+        <p>Input 1: <input type="number" id="inp1"></p>
+        <p>Input 2: <input type="number" id="inp2"></p>
+        <select id="oper">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+        </select><br>
+        <button onclick="math()">Calculate</button>
+        <div id="ans"></div>
+    </div>
+    <script>
+    function math(){
+
+        let inp1 = Number(document.getElementById('inp1').value);
+        let inp2 = Number(document.getElementById('inp2').value);
+        let oper = (document.getElementById('oper').value);
+        if (oper==="+"){
+            let result = inp1 + inp2;
+            document.getElementById('ans').innerHTML = result;
+        }
+        if (oper==="-"){
+            let ans = inp1 - inp2;
+            document.getElementById('ans').innerHTML = ans;
+        }
+        if (oper==="*"){
+            let ans = inp1 * inp2;
+            document.getElementById('ans').innerHTML = ans;
+        }
+        if (oper==="/"){
+            let ans = inp1 / inp2;
+            document.getElementById('ans').innerHTML = ans;
+        }
+    }
+    </script>
+</body>
+</html>

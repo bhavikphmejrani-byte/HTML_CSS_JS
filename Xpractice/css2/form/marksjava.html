@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+
+*{font-family:sans-serif;
+font-size:15px;
+} 
+ 
+body{
+width:99%;
+height:97.5vh;
+background-image: url(school.jpg);
+background-size:100%;
+display:flex;
+align-content:center;
+justify-content:center;
+}
+
+label{
+width:150px;
+display:inline-block;
+}
+
+form{
+padding-left:50px;
+margin:auto;
+padding-top:20px;
+background-color:#fff5ee;
+border:2px solid #777;
+border-radius:15px;
+width:500px;
+height:290px;
+}
+
+input:nth-of-type(1) {
+border-bottom:3px solid black;
+border-style:hidden;
+text-align:center;
+border-bottom-style:dotted;
+width:100px;
+background-color:#fff5ee;
+}
+
+
+input:nth-of-type(2) {
+background-color:#fff5ee;
+border-bottom:3px solid black;
+border-style:hidden;
+text-align:center;
+border-bottom-style:dotted;
+width:70px;
+}
+
+input:nth-of-type(3) {
+border-bottom:3px solid black;
+border-style:hidden;
+text-align:center;
+border-bottom-style:dotted;
+width:70px;
+background-color:#fff5ee;
+}
+
+input:nth-of-type(4) {
+border-bottom:3px solid black;
+border-style:hidden;
+text-align:center;
+border-bottom-style:dotted;
+width:70px;
+background-color:#fff5ee;
+}
+
+input:nth-of-type(5) {
+border-bottom:3px solid black;
+border-style:hidden;
+text-align:center;
+border-bottom-style:dotted;
+width:70px;
+background-color:#fff5ee;
+}
+
+input:nth-of-type(6) {
+border-bottom:3px solid black;
+border-style:hidden;
+text-align:center;
+border-bottom-style:dotted;
+width:70px;
+background-color:#fff5ee;
+}
+
+input:nth-of-type(7){
+border:2px solid #e9dcc9;
+border-radius:8px;
+background-color:#fffdd0;
+}
+
+
+input:nth-of-type(8) {
+background-color:#fff5ee;
+border-bottom:3px solid black;
+border-style:hidden;
+text-align:center;
+border-bottom-style:dotted;
+width:70px;
+}
+
+input:nth-of-type(9){
+margin-left:15px;
+border:2px solid #e9dcc9;
+border-radius:8px;
+background-color:#fffdd0;
+}
+
+input:nth-of-type(10) {
+background-color:#fff5ee;
+border-bottom:3px solid black;
+border-style:hidden;
+text-align:center;
+border-bottom-style:dotted;
+width:70px;
+}
+
+</style>
+</head>
+<body>
+<form>
+<label>Enter Student Name:</label>
+<input type="text"><br><br>
+<label>Enter First Marks:</label>
+<input type="text" id="a1"><br><br>
+<label>Enter Second Marks:</label>
+<input type="text" id="a2"><br><br>
+<label>Enter Third Marks:</label>
+<input type="text" id="a3"><br><br>
+<label>Enter Fourth Marks:</label>
+<input type="text" id="a4"><br><br>
+<label>Enter Fifth Marks:</label>
+<input type="text" id="a5"><br><br>
+<input type="button" value="Total" onclick="add()"> : 
+<input ="text" id ="answer">
+<input type="button" value="Percentage" onclick="perc()"> : 
+<input ="text" id ="per">
+</form>
+<script>
+var sum;
+function add(){
+var a1=parseInt(document.getElementById('a1').value);
+var a2=parseInt(document.getElementById('a2').value);
+var a3=parseInt(document.getElementById('a2').value);
+var a4=parseInt(document.getElementById('a2').value);
+var a5=parseInt(document.getElementById('a2').value);
+sum=a1+a2+a3+a4+a5;
+document.getElementById ("answer").value=sum;
+if (sum>0){
+alert('Marks Enter Successfully!');
+}
+}
+function perc(){
+var p=sum/500*100;
+document.getElementById("per").value=p.toFixed(2)+"%";
+alert('You want to see Your... Percentage!');
+}
+</script>
+ </body>
+</html>

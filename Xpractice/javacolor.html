@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>javacolor</title>
+</head>
+<body>
+    <h3>A demonstration of how to access a Color picker</h3>
+    <p>Select your favorite color: <input type="color" id="myColor"></p>
+    <p>Click the <span id="col">"Try it"</span> button to get the color code of thr color picker.</p>
+    <button id="but" onclick="myFunction()">Try it</button>
+    <p><b>Note: </b> type="color" is not supported in Internet Explorer 11 and earlier versions or Safari 9.1 and earlier versions.</p>
+    <p id="demo"></p>
+    <script>
+        function myFunction(){
+            var x = document.getElementById('myColor').value;
+            document.getElementById('demo').innerHTML = x;
+            document.getElementById('col').style.color = x;
+            document.getElementById('but').style.background = x;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>javafunc3</title>
+</head>
+<body>
+    <h1>Javascript functions:</h1>
+    <h2>The return statement</h2>
+    <p>A function that returns the greeeting: "Hello World": </p>
+    <p id="demo"></p>
+    <p id="demo1"></p>
+    <p id="demo2"></p>
+    <script>
+        function sayHello(){
+            return "Hello World";
+        }
+        let greeting = sayHello();
+        document.getElementById('demo').innerHTML = greeting;
+
+        function multiply(a,b){
+            return a*b;
+        }
+        greeting = multiply(4,5);
+        document.getElementById('demo1').innerHTML = greeting;
+
+        function add(a,b){
+            return a+b;
+        }
+        greeting = add(4,5);
+        document.getElementById('demo2').innerHTML = greeting;
+    </script>
+</body>
+</html>

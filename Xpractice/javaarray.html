@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jsarray</title>
+</head>
+<body>
+    <h1>JavaScript Arrays</h1>
+    <p id="demo"></p>
+    <script>
+        const cars = [];
+        cars[0] = "Saab";
+        cars[1] = "Volvo";
+        cars[2] = "BMW";
+        cars[3] = "TATA";
+        cars[4] = "Volvo";
+        cars[5] = "Hyundai";
+        cars[6] = "Toyota";
+        document.getElementById('demo').innerHTML = cars;
+        document.write("Length of array: " + cars.length + "<br>");
+        cars.length = 5;
+        document.write("New Length of array: " + cars.length + "<br>");
+        document.write("New elements of array: " + cars + "<br>");
+        let myList = cars.toString();
+        document.write("New elements of array as String: " + myList + "<br>");
+        document.write("cars[2]: " + cars[2] + "<br>");
+        document.write("cars.at(2): " + cars.at(2) + "<br>");
+        document.write("cars position of cars[1] + 1: " + (cars.indexOf("Volvo") + 1) + "<br>");
+        document.write("cars last position of \"Volvo\": " + (cars.lastIndexOf("Volvo") + 1) + "<br>");
+        document.write("does arrray of cars[] include \"Saab\": " + cars.includes() + "<br>");
+        
+    </script>
+    </script>
+</body>
+</html>

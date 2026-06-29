@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>javaevent3</title>
+</head>
+<body>
+    <h1>JavaScript Events</h1>
+    <h2>The mouseposition Event</h2>
+
+    <p id="demo">Move the mouse in this window!</p>
+    <script>
+        // let document listen for mousemove
+
+        document.addEventListener("mousemove", function (event){
+            document.getElementById("demo").innerHTML = "X: " + event.clientX + "Y: " + event.clientY;
+        });
+    </script>
+</body>
+</html>

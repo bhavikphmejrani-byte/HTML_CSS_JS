@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>obj1</title>
+</head>
+<body>
+
+    <p id="demo"></p>
+    <p id="demo1"></p>
+    <script>
+        const per = {
+            firstName: "John",
+            lastName: "Doe",
+            age: 50,
+            eyeColor: "blue",
+            fullName: function(){
+                return this.firstName + " " + this.lastName;
+            },
+            myCars: {
+                car1: "BMW",
+                car2: "Ford",
+                car3: "Fiat"
+            }
+        };
+        per.height = `5'7`;
+        per.weight = `50`;
+
+        const per1 = new Object({
+            firstName: "Johnny",
+            lastName: "Doeky",
+            fullName: function(){
+                return this.firstName + " " + this.lastName;
+            }
+        })
+
+        const per2 = {};
+        per2.height = `6`;
+        per2.weight = `60`;
+        document.write("per.firstName: "+ per.firstName + "<br>");
+        document.write("per.lastName: "+ per["lastName"] + "<br>");
+        document.write("per.firstName: "+ per.height + "<br>");
+        document.write("per1.lastName: "+ per1["firstName"] + "<br>");
+        document.write("per2.weight: "+ per2["weight"] + "<br>");
+        document.write("per.fullName: "+ per.fullName + "<br>");
+        document.write("per.fullName(): "+ per.fullName() + "<br>");
+        document.write("per.firstName is per.age: "+ per.firstName + " is " + per.age + "<br>");
+        let stat = per.firstName + " is " + per.age;
+        document.write("per.firstName is per.age: "+ stat + "<br>");
+        per.age = 30;
+        document.write("per.age: "+ per.age + "<br>");
+        delete per.height;
+        delete per.weight;
+        document.write("delete per.height; so, per.height: " + per.height + "<br>");
+        document.write("delete per.weight; so, per.weight is present or not: " + ("weight" in per) + "<br>");
+        let hey = ("eyeColor" in per)
+        document.write("check if eyrcolor is in the objext per or not: " + hey + "<br>");
+        document.write("per.myCars.car1: "+ per.myCars.car1 + "<br>");
+        document.write(`per["myCars"]["car2"]: `+ per["myCars"]["car2"] + "<br>");
+        document.write("per.fullName().toUpperCase(): "+ per.fullName().toUpperCase() + "<br>");
+        document.write("per1.fullName: "+ per1.fullName() + "<br>");
+        let x = this;
+        document.getElementById('demo').innerHTML = x;
+        function myfunc(){
+            return this;
+        }
+        document.getElementById('demo1').innerHTML = myfunc();
+        x = per;
+        document.write("per: "+ x + "<br>");
+        document.write("per: "+ per.firstName + ", " + per.lastName +  ", " + per.age + ", " +  per.eyeColor + ", " + per.fullName() + ", " + per.myCars.car1 + ", " + per.myCars.car2 + ", " + per.myCars.car3 + "<br>");
+        let text = "";
+        for (let x in per2) {
+            text += per2[x] + " "; 
+        }
+        document.write("per2: "+ text + "<br>");
+        
+    </script>
+</body>
+</html>

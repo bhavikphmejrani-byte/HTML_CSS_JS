@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cyberpunk Reactor</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 20% 30%, #1a0026, transparent 40%),
+    radial-gradient(circle at 80% 70%, #001f3f, transparent 40%),
+    black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Segoe UI, sans-serif;
+  perspective:1500px;
+}
+
+/* ===== ENERGY GRID ===== */
+body::before{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background-image:
+    linear-gradient(rgba(0,255,255,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,255,.08) 1px, transparent 1px);
+  background-size:80px 80px;
+  animation:gridMove 20s linear infinite;
+}
+
+@keyframes gridMove{
+  from{transform:translateY(0);}
+  to{transform:translateY(80px);}
+}
+
+/* ===== REACTOR CONTAINER ===== */
+.reactor{
+  position:absolute;
+  width:500px;
+  height:500px;
+  transform-style:preserve-3d;
+  animation:rotateCore 20s linear infinite;
+}
+
+@keyframes rotateCore{
+  from{transform:rotateX(0deg) rotateY(0deg);}
+  to{transform:rotateX(360deg) rotateY(360deg);}
+}
+
+/* ===== RINGS ===== */
+.ring{
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  border:3px solid;
+  box-shadow:0 0 40px currentColor;
+}
+
+.ring:nth-child(1){
+  color:#ff00cc;
+  transform:rotateX(75deg);
+}
+.ring:nth-child(2){
+  color:#00f5ff;
+  transform:rotateY(75deg);
+}
+.ring:nth-child(3){
+  color:#ffffff;
+  transform:rotateZ(45deg);
+}
+
+/* ===== PLASMA CORE ===== */
+.core{
+  position:absolute;
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  background:radial-gradient(circle,#00f5ff,#ff00cc,#000);
+  box-shadow:
+    0 0 40px #00f5ff,
+    0 0 80px #ff00cc,
+    0 0 150px #00f5ff;
+  animation:pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.4);}
+}
+
+/* ===== ORBITING PARTICLES ===== */
+.orbit{
+  position:absolute;
+  width:350px;
+  height:350px;
+  border-radius:50%;
+  animation:spin 10s linear infinite;
+}
+
+.orbit::before{
+  content:"";
+  position:absolute;
+  top:-5px;
+  left:50%;
+  width:10px;
+  height:10px;
+  background:#00f5ff;
+  border-radius:50%;
+  box-shadow:0 0 15px #00f5ff;
+}
+
+@keyframes spin{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
+
+/* ===== GLASS PANEL ===== */
+.panel{
+  position:relative;
+  width:400px;
+  padding:50px;
+  border-radius:25px;
+  background:rgba(255,255,255,.05);
+  backdrop-filter:blur(25px);
+  border:1px solid rgba(255,255,255,.2);
+  color:white;
+  text-align:center;
+  z-index:10;
+  animation:float 6s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-25px);}
+}
+
+/* ===== HOLOGRAPHIC TITLE ===== */
+h1{
+  font-size:30px;
+  letter-spacing:4px;
+  margin-bottom:20px;
+  background:linear-gradient(90deg,#ff00cc,#00f5ff,#ff00cc);
+  background-size:200%;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:holo 5s linear infinite;
+}
+
+@keyframes holo{
+  0%{background-position:0%;}
+  100%{background-position:200%;}
+}
+
+p{
+  opacity:.8;
+  margin-bottom:30px;
+}
+
+/* ===== REACTOR BUTTON ===== */
+button{
+  padding:15px 40px;
+  border-radius:40px;
+  border:none;
+  cursor:pointer;
+  font-size:16px;
+  color:white;
+  background:linear-gradient(90deg,#ff00cc,#3333ff);
+  transition:.4s;
+  box-shadow:0 0 30px #ff00cc;
+}
+
+button:hover{
+  transform:scale(1.2);
+  box-shadow:0 0 80px #00f5ff;
+}
+
+</style>
+</head>
+<body>
+
+<div class="reactor">
+  <div class="ring"></div>
+  <div class="ring"></div>
+  <div class="ring"></div>
+</div>
+
+<div class="core"></div>
+<div class="orbit"></div>
+
+<div class="panel">
+  <h1>REACTOR ONLINE</h1>
+  <p>Pure CSS 3D Cyberpunk Energy System</p>
+  <button>Activate Core</button>
+</div>
+
+</body>
+</html>

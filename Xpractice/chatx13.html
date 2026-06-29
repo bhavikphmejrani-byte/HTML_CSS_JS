@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pure CSS Rotating Earth</title>
+
+<style>
+
+/* ========================================= */
+/* RESET */
+/* ========================================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:radial-gradient(circle at center,#000814 0%,#000 70%);
+overflow:hidden;
+perspective:1200px;
+}
+
+/* ========================================= */
+/* STARFIELD */
+/* ========================================= */
+
+.stars{
+position:absolute;
+width:200%;
+height:200%;
+background:
+radial-gradient(2px 2px at 20% 30%, white, transparent),
+radial-gradient(1px 1px at 70% 80%, white, transparent),
+radial-gradient(2px 2px at 90% 10%, white, transparent),
+radial-gradient(1px 1px at 40% 60%, white, transparent),
+radial-gradient(2px 2px at 60% 40%, white, transparent);
+animation:starMove 200s linear infinite;
+}
+
+@keyframes starMove{
+0%{transform:translate(0,0);}
+100%{transform:translate(-500px,-500px);}
+}
+
+/* ========================================= */
+/* EARTH CONTAINER */
+/* ========================================= */
+
+.earth-container{
+position:relative;
+width:400px;
+height:400px;
+transform-style:preserve-3d;
+}
+
+/* ========================================= */
+/* EARTH SPHERE */
+/* ========================================= */
+
+.earth{
+position:absolute;
+width:100%;
+height:100%;
+border-radius:50%;
+background:
+url("https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg");
+background-size:cover;
+animation:rotateEarth 40s linear infinite;
+box-shadow:
+inset -40px 0 80px rgba(0,0,0,0.7),
+0 0 60px rgba(0,150,255,0.6);
+}
+
+/* Rotation via background shift */
+@keyframes rotateEarth{
+0%{background-position:0 0;}
+100%{background-position:-2000px 0;}
+}
+
+/* ========================================= */
+/* CLOUD LAYER */
+/* ========================================= */
+
+.clouds{
+position:absolute;
+width:100%;
+height:100%;
+border-radius:50%;
+background:
+url("https://upload.wikimedia.org/wikipedia/commons/4/4f/Earth_clouds.png");
+background-size:cover;
+animation:rotateClouds 60s linear infinite;
+opacity:0.5;
+}
+
+@keyframes rotateClouds{
+0%{background-position:0 0;}
+100%{background-position:-2000px 0;}
+}
+
+/* ========================================= */
+/* ATMOSPHERE GLOW */
+/* ========================================= */
+
+.atmosphere{
+position:absolute;
+width:100%;
+height:100%;
+border-radius:50%;
+box-shadow:
+0 0 80px 20px rgba(0,180,255,0.4),
+0 0 120px 40px rgba(0,120,255,0.2);
+}
+
+/* ========================================= */
+/* NIGHT SHADOW OVERLAY */
+/* ========================================= */
+
+.shadow{
+position:absolute;
+width:100%;
+height:100%;
+border-radius:50%;
+background:linear-gradient(
+90deg,
+rgba(0,0,0,0.9) 0%,
+rgba(0,0,0,0.7) 30%,
+rgba(0,0,0,0.4) 50%,
+rgba(0,0,0,0) 70%
+);
+mix-blend-mode:multiply;
+animation:shadowMove 40s linear infinite;
+}
+
+@keyframes shadowMove{
+0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="earth-container">
+
+<div class="earth"></div>
+<div class="clouds"></div>
+<div class="shadow"></div>
+<div class="atmosphere"></div>
+
+</div>
+
+</body>
+</html>

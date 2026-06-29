@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complex CSS Animation</title>
+<style>
+
+/* ============================= */
+/* GLOBAL RESET */
+/* ============================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+height:100vh;
+background:#050510;
+overflow:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+/* ============================= */
+/* BACKGROUND ANIMATED GRADIENT */
+/* ============================= */
+
+.background{
+position:absolute;
+width:200%;
+height:200%;
+background:radial-gradient(circle at center,#1a1aff,#000011 60%);
+animation:bgMove 20s linear infinite;
+}
+
+@keyframes bgMove{
+0%{transform:rotate(0deg) scale(1);}
+50%{transform:rotate(180deg) scale(1.2);}
+100%{transform:rotate(360deg) scale(1);}
+}
+
+/* ============================= */
+/* GRID */
+/* ============================= */
+
+.grid{
+position:absolute;
+width:100%;
+height:100%;
+background-image:
+linear-gradient(rgba(0,255,255,0.05) 1px, transparent 1px),
+linear-gradient(90deg, rgba(0,255,255,0.05) 1px, transparent 1px);
+background-size:50px 50px;
+animation:gridMove 10s linear infinite;
+}
+
+@keyframes gridMove{
+0%{background-position:0 0;}
+100%{background-position:50px 50px;}
+}
+
+/* ============================= */
+/* CENTER VORTEX */
+/* ============================= */
+
+.vortex{
+position:relative;
+width:400px;
+height:400px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* ============================= */
+/* ROTATING RINGS */
+/* ============================= */
+
+.ring{
+position:absolute;
+border-radius:50%;
+border:2px solid cyan;
+animation:rotate 10s linear infinite;
+}
+
+.ring:nth-child(1){
+width:100px;
+height:100px;
+animation-duration:5s;
+}
+
+.ring:nth-child(2){
+width:160px;
+height:160px;
+animation-duration:8s;
+animation-direction:reverse;
+}
+
+.ring:nth-child(3){
+width:220px;
+height:220px;
+animation-duration:12s;
+}
+
+.ring:nth-child(4){
+width:300px;
+height:300px;
+animation-duration:16s;
+animation-direction:reverse;
+}
+
+@keyframes rotate{
+0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+}
+
+/* ============================= */
+/* PULSE WAVES */
+/* ============================= */
+
+.wave{
+position:absolute;
+width:50px;
+height:50px;
+border-radius:50%;
+border:2px solid #00ffff;
+animation:pulse 4s infinite;
+}
+
+@keyframes pulse{
+0%{
+transform:scale(0);
+opacity:1;
+}
+100%{
+transform:scale(8);
+opacity:0;
+}
+}
+
+/* ============================= */
+/* FLOATING CUBES */
+/* ============================= */
+
+.cube{
+position:absolute;
+width:20px;
+height:20px;
+background:linear-gradient(45deg,#00ffff,#ff00ff);
+animation:float 6s ease-in-out infinite alternate;
+}
+
+@keyframes float{
+0%{
+transform:translateY(-100px) rotate(0deg);
+}
+100%{
+transform:translateY(100px) rotate(360deg);
+}
+}
+
+/* MANY CUBES */
+
+.c1{top:10%;left:20%;animation-delay:0s;}
+.c2{top:30%;left:70%;animation-delay:1s;}
+.c3{top:60%;left:40%;animation-delay:2s;}
+.c4{top:80%;left:10%;animation-delay:3s;}
+.c5{top:50%;left:85%;animation-delay:4s;}
+.c6{top:15%;left:55%;animation-delay:5s;}
+.c7{top:75%;left:65%;animation-delay:2.5s;}
+.c8{top:45%;left:25%;animation-delay:1.5s;}
+.c9{top:35%;left:5%;animation-delay:3.5s;}
+.c10{top:90%;left:45%;animation-delay:0.5s;}
+
+/* ============================= */
+/* PARTICLE SYSTEM */
+/* ============================= */
+
+.particle{
+position:absolute;
+width:6px;
+height:6px;
+border-radius:50%;
+background:#00ffff;
+animation:particleMove 10s linear infinite;
+}
+
+@keyframes particleMove{
+0%{
+transform:rotate(0deg) translateX(150px) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:rotate(360deg) translateX(150px) rotate(-360deg);
+opacity:0.2;
+}
+}
+
+/* 60 PARTICLES */
+
+.p1{animation-delay:0s;}
+.p2{animation-delay:0.2s;}
+.p3{animation-delay:0.4s;}
+.p4{animation-delay:0.6s;}
+.p5{animation-delay:0.8s;}
+.p6{animation-delay:1s;}
+.p7{animation-delay:1.2s;}
+.p8{animation-delay:1.4s;}
+.p9{animation-delay:1.6s;}
+.p10{animation-delay:1.8s;}
+.p11{animation-delay:2s;}
+.p12{animation-delay:2.2s;}
+.p13{animation-delay:2.4s;}
+.p14{animation-delay:2.6s;}
+.p15{animation-delay:2.8s;}
+.p16{animation-delay:3s;}
+.p17{animation-delay:3.2s;}
+.p18{animation-delay:3.4s;}
+.p19{animation-delay:3.6s;}
+.p20{animation-delay:3.8s;}
+.p21{animation-delay:4s;}
+.p22{animation-delay:4.2s;}
+.p23{animation-delay:4.4s;}
+.p24{animation-delay:4.6s;}
+.p25{animation-delay:4.8s;}
+.p26{animation-delay:5s;}
+.p27{animation-delay:5.2s;}
+.p28{animation-delay:5.4s;}
+.p29{animation-delay:5.6s;}
+.p30{animation-delay:5.8s;}
+.p31{animation-delay:6s;}
+.p32{animation-delay:6.2s;}
+.p33{animation-delay:6.4s;}
+.p34{animation-delay:6.6s;}
+.p35{animation-delay:6.8s;}
+.p36{animation-delay:7s;}
+.p37{animation-delay:7.2s;}
+.p38{animation-delay:7.4s;}
+.p39{animation-delay:7.6s;}
+.p40{animation-delay:7.8s;}
+.p41{animation-delay:8s;}
+.p42{animation-delay:8.2s;}
+.p43{animation-delay:8.4s;}
+.p44{animation-delay:8.6s;}
+.p45{animation-delay:8.8s;}
+.p46{animation-delay:9s;}
+.p47{animation-delay:9.2s;}
+.p48{animation-delay:9.4s;}
+.p49{animation-delay:9.6s;}
+.p50{animation-delay:9.8s;}
+.p51{animation-delay:1.1s;}
+.p52{animation-delay:2.3s;}
+.p53{animation-delay:3.7s;}
+.p54{animation-delay:4.9s;}
+.p55{animation-delay:5.5s;}
+.p56{animation-delay:6.7s;}
+.p57{animation-delay:7.9s;}
+.p58{animation-delay:8.5s;}
+.p59{animation-delay:9.1s;}
+.p60{animation-delay:9.9s;}
+
+</style>
+</head>
+<body>
+
+<div class="background"></div>
+<div class="grid"></div>
+
+<div class="vortex">
+
+<div class="ring"></div>
+<div class="ring"></div>
+<div class="ring"></div>
+<div class="ring"></div>
+
+<div class="wave"></div>
+
+<div class="particle p1"></div>
+<div class="particle p2"></div>
+<div class="particle p3"></div>
+<div class="particle p4"></div>
+<div class="particle p5"></div>
+<div class="particle p6"></div>
+<div class="particle p7"></div>
+<div class="particle p8"></div>
+<div class="particle p9"></div>
+<div class="particle p10"></div>
+<div class="particle p11"></div>
+<div class="particle p12"></div>
+<div class="particle p13"></div>
+<div class="particle p14"></div>
+<div class="particle p15"></div>
+<div class="particle p16"></div>
+<div class="particle p17"></div>
+<div class="particle p18"></div>
+<div class="particle p19"></div>
+<div class="particle p20"></div>
+<div class="particle p21"></div>
+<div class="particle p22"></div>
+<div class="particle p23"></div>
+<div class="particle p24"></div>
+<div class="particle p25"></div>
+<div class="particle p26"></div>
+<div class="particle p27"></div>
+<div class="particle p28"></div>
+<div class="particle p29"></div>
+<div class="particle p30"></div>
+<div class="particle p31"></div>
+<div class="particle p32"></div>
+<div class="particle p33"></div>
+<div class="particle p34"></div>
+<div class="particle p35"></div>
+<div class="particle p36"></div>
+<div class="particle p37"></div>
+<div class="particle p38"></div>
+<div class="particle p39"></div>
+<div class="particle p40"></div>
+<div class="particle p41"></div>
+<div class="particle p42"></div>
+<div class="particle p43"></div>
+<div class="particle p44"></div>
+<div class="particle p45"></div>
+<div class="particle p46"></div>
+<div class="particle p47"></div>
+<div class="particle p48"></div>
+<div class="particle p49"></div>
+<div class="particle p50"></div>
+<div class="particle p51"></div>
+<div class="particle p52"></div>
+<div class="particle p53"></div>
+<div class="particle p54"></div>
+<div class="particle p55"></div>
+<div class="particle p56"></div>
+<div class="particle p57"></div>
+<div class="particle p58"></div>
+<div class="particle p59"></div>
+<div class="particle p60"></div>
+
+</div>
+
+<div class="cube c1"></div>
+<div class="cube c2"></div>
+<div class="cube c3"></div>
+<div class="cube c4"></div>
+<div class="cube c5"></div>
+<div class="cube c6"></div>
+<div class="cube c7"></div>
+<div class="cube c8"></div>
+<div class="cube c9"></div>
+<div class="cube c10"></div>
+
+</body>
+</html>

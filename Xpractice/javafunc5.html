@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>javafunc5</title>
+</head>
+<body>
+    <p>Input: <input type="number" id="n"></p>
+    <button onclick="conv()">Output</button>
+    <p>Input + 10: <input type="number" id="n1"></p>
+
+    <script>
+
+        
+        function conv(b=10){
+            let a = Number(document.getElementById('n').value);
+            document.getElementById('n1').value = a+b;
+        }
+        
+        
+        
+    </script>
+</body>
+</html>

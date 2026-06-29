@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>javast2</title>
+</head>
+<body>
+    <script>
+
+        let a = "Hello";
+        let b = "World";
+
+        const z = "Hello";
+        var d = z.at(2); 
+        document.write("d:" + d + "<br>");
+
+        d = a[2]; 
+        document.write("d:" + d + "<br>");
+
+        
+        let c = a.concat("",b);
+        document.write("c:" + c + "<br>");
+        document.write("Hello".concat(" ", "World") + "<br><br>");
+
+
+        // extracting strings
+        a = "Apple, Banana, Kiwi, 'Banana', BANANA";
+        b = a.slice(7,13);
+        document.write("sliced b:" + b + "<br>");
+        b = a.indexOf("Banana");
+        document.write("index of Banana:" + b + "<br>");
+        b = a.indexOf("Canana");
+        document.write("index of Canana:" + b + "<br>");
+        b = a.lastIndexOf("Banana");
+        document.write("last index of Banana:" + b + "<br>");
+        b = a.indexOf("Banana", 17); 
+        document.write("forward search index of Banana:" + b + "<br>");
+        b = a.lastIndexOf("Banana", 17); 
+        document.write("backward search index of Banana:" + b + "<br>");
+        b = a.search("Banana"); 
+        document.write("search of Banana:" + b + "<br>");
+        b = a.search('\'Banana\''); 
+        document.write("search of \'Banana\':" + b + "<br>");
+        b = a.search(/Banana/); 
+        document.write("search of /Banana/:" + b + "<br>");
+        b = a.match("ana"); 
+        document.write("match for ana:" + b + "<br>");
+        b = a.match(/ana/); 
+        document.write("match for /ana/:" + b + "<br>");
+        b = a.match(/ana/g); 
+        document.write("global-match for ana:" + b + "<br>");
+        b = a.match(/ana/gi); 
+        document.write("global-insensitive-match for ana:" + b + "<br><br>");
+
+
+        b = a.matchAll("Banana"); 
+        document.write("Note: you cant print an object as matchAll provides an iterator matchall for Banana:" + b + "<br>");
+        b = a.matchAll(/Banana/g); 
+        document.write("global-matchall for Banana: ")
+        for(let match of b){
+            document.write( match[0] + " ");
+        }
+        document.write("<br>");
+        
+        b = a.matchAll(/Banana/gi); 
+        document.write("global-insensitive-matchall for Banana: ");
+        for(let match of b){
+            document.write( match[0] + " ");
+        }
+        document.write("<br> <br>");
+
+        b = a.includes("Banana");
+        document.write("includes for the string Banana:" + b + "<br>");
+        b = a.includes("Kiwi", 12);
+        document.write("includes for the string Kiwi from 12th index:" + b + "<br>");
+        b = a.includes("Apple", 12);
+        document.write("includes for the string Apple from 12th index:" + b + "<br><br>");
+
+        b=a.startsWith("Apple");
+        document.write("string starts with the value Apple: " + b + "<br>");
+        b=a.startsWith("Kiwi");
+        document.write("string starts with the value Kiwi: " + b + "<br>");
+        b=a.startsWith("Kiwi", 15);
+        document.write("string starts with the value Kiwi from 15th position/index: " + b + "<br><br>");
+
+        b=a.endsWith("Apple");
+        document.write("string ends with the value Apple: " + b + "<br>");
+        b=a.endsWith("BANANA");
+        document.write("string ends with the value BANANA: " + b + "<br>");
+        b=a.endsWith("Banana", 13);
+        document.write("string ends with the value Banana from 13th position/index: " + b + "<br><br>");
+
+
+        
+    </script>
+</body>
+</html>

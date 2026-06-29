@@ -1,0 +1,23 @@
+<html>
+<body>
+   <h2>Using the <i>value</i> property</h2>
+   <p>Select an option:
+      <select id="s1">
+         <option value="green">Green</option>
+         <option value="blue">Blue</option>
+         <option value="purple">Purple</option>
+      </select>
+   </p>
+   <p>Selected option value :
+      <span class="op"></span>
+   </p>
+   <button onclick="selOpt()">Option check</button>
+   <script type="text/javascript">
+      function selOpt() {
+         selEl = document.querySelector('#s1');
+         op = selEl.value;
+         document.querySelector('.op').textContent = op;
+      }
+   </script>
+</body>
+</html>

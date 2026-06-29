@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project3</title>
+    <style>
+        input{
+            padding: 8px;
+            width: 260px;
+            margin-bottom: 4px;
+        }
+        .error{
+            color: red;
+            margin: 0;
+        }
+        .ok{
+            color: green;
+            margin: 0;
+        }
+        .field{
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Sign Up Form</h1>
+    <form id="signupForm">
+        <div class="field">
+            <label>Name:</label><br>
+            <input type="text" id="name" placeholder="Your Name">
+            <p id="nameError" class="error"></p>
+        </div>
+
+        <div class="field">
+            <label>Email:</label><br>
+            <input type="text" id="email" placeholder="name@example.com">
+            <p id="emailError" class="error"></p>
+        </div>
+
+        <div class="field">
+            <label>Password:</label><br>
+            <input type="password" id="password" placeholder="Min 8 characters">
+            <p id="passwordError" class="error"></p>
+        </div>
+
+        <div class="field">
+            <label>Confirm Password:</label><br>
+            <input type="password" id="confirm" placeholder="Repeat password">
+            <p id="confirmError" class="error"></p>
+        </div>
+
+        <p><button type="submit">Sign Up</button></p>
+    </form>
+
+    <p id="result"></p>
+
+    <script>
+
+        // Create an object for each field
+        const form = document.getElementById('signupForm');
+        const  nameInput= document.getElementById('name');
+        const  emailInput= document.getElementById('email');
+        const  passInput= document.getElementById('password');
+        const  confirmInput= document.getElementById('confirm');
+        const nameError = document.getElementById('nameError');
+        const emailError = document.getElementById('emailError');
+        const passError = document.getElementById('passwordError');
+        const confirmError = document.getElementById('confirmError');
+        const result = document.getElementById('result');
+        
+        // Function to Display Error
+        function showError(el, message){
+            el.innerHTML = message;
+        }
+
+        // Function to Clear the Error
+        function clearError(el){
+            el.innerHTML = "";
+        }
+
+        // Function to Validate Form
+        function validateForm(){
+            return false;
+        }
+
+        // Prevent Default Reloading
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            // Clear Result
+            result.innerHTML = "";
+
+            // Validate Form
+            if(validateForm()){
+                result.innerHTML = "Form is valid!";
+                result.className = "ok";
+            } else{
+                 result.innerHTML = "Please fix the errors.";
+                result.className = "error";
+            }
+        });
+
+
+    </script>
+</body>
+</html>

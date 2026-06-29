@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>The Anchor Object</h1>
+<h2>The download Attribute</h2>
+
+<p>An image with a download attribute will download if a user clicks on it:</p>
+
+<a id="myAnchor" href="C:\Users\user\Downloads\js\computer.jpg" download="computer">
+<img src="C:\Users\user\Downloads\js\computer.jpg" alt="computer" width="104" height="142"></a>
+
+<p>The value of the download attribute is:</p>
+<p id="demo"></p>
+
+<p>The download attribute is not supported in Internet Explorer.</p>
+
+<script>
+let text = document.getElementById("myAnchor").download;
+document.getElementById("demo").innerHTML = text;
+</script>
+
+</body>
+html

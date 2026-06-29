@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>javast</title>
+</head>
+<body>
+    <script>
+
+        // string initialization
+        let a1 = "Hello";
+        document.write(a1 + "<br>");
+        let a2 = 'Hello';
+        document.write(a2 + "<br>");
+        let a3 = "'Hello'";
+        document.write(a3 + "<br>");
+        let a4 = '"Hello"';
+        document.write(a4 + "<br>");
+        let a5 = `'"Hello"'`;
+        document.write(a5 + "<br> <br>");
+
+        // string length
+        var x = "ibgieirgbuieigbigeuiawrg";
+        document.write(x.length + "<br><br>");
+
+        // escape characters
+        x = "We are \"Heros\" of the world.";
+        document.write(x + "<br>");
+        x = 'It\'s alright.';
+        document.write(x + "<br>");
+        x = "Heros\\Villains";
+        document.write(x + "<br><br>");
+
+        x=
+        `My Name
+        is Hero
+        Hira Lal
+        of Goregaon.`;
+        document.write(x + "<br><br>");
+
+        x = "Hello";
+        var y = new String("Hello");
+        document.write(`x = "Hello" and y = new String("Hello") , (x==y): ` + (x==y) + "<br>");
+        document.write(`x = "Hello" and y = new String("Hello") , (x===y): ` + (x===y) + "<br>");
+        x = new String("Helllo");
+        y = new String("Helllo");
+        document.write(`x = new String("Hello") and y = new String("Hello") , (x==y): ` + (x==y) + "<br>");
+        document.write(`x = new String("Hello") and y = new String("Hello") , (x===y): ` + (x===y) + "<br>");
+        document.write("no objects even if of same type bt never will be considerred equal. <br> <br>");
+
+        // string methods
+
+        x = "HELLO WORLD";
+        y = x.charAt(3);
+        document.write("y:" + y + "<br>");
+        y = x.charCodeAt(3);
+        document.write("y:" + y + "<br>");
+
+    </script>
+</body>
+</html>

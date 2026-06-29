@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cssx12</title>
+    <style>
+        body{
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+            background-image: url(images.jfif);
+        }
+        input[type=text]{
+            width: 200px;
+            box-sizing: border-box;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            background-color: #fff;
+            background-position: 10px 10px;
+            background-repeat: no-repeat;
+            padding: 12px 20px 12px 40px;
+            transition: width 0.4s ease-in-out;
+        }
+
+        input[type=text]:focus{
+            width: 100%;
+        }
+        .xs{
+            width: 300px;
+            padding: 12px 20px;
+            margin: 8px 0px;
+            box-sizing: border-box;
+            border: 1px solid #555;
+            outline: none;
+        }
+
+        .xs:focus{
+            background-color: lightblue;
+        }
+        button{
+            background-color: #04aa6d;
+            border: none;
+            color: #fff;
+            padding: 15px 32px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+        }
+        button a{
+            text-decoration: none;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <h2 style="color: #fff;">Our admission form:</h2>
+    <form>
+        <input type="text" name="Search" placeholder="Your Full Name.."><br>
+
+        <input class="xs" type="tel" name="mobile" id="moblie" placeholder="Moblie..."><br>
+
+        <input class="xs" type="email" name="email" id="email" placeholder="Email.."><br>
+
+        <button>Submit</button>
+        <button><a href="home.html">Back</a></button>
+    </form>
+</body>
+</html>

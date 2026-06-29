@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ultimate Cosmic UI</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #000000);
+  background-size: 400% 400%;
+  animation: bgShift 20s ease infinite;
+}
+
+/* Animated gradient background */
+@keyframes bgShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Stars */
+.stars {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: transparent;
+}
+
+.stars::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  box-shadow:
+    50px 80px white, 150px 200px white, 300px 120px white,
+    400px 350px white, 600px 220px white, 700px 500px white,
+    900px 300px white, 1000px 450px white, 1200px 150px white,
+    1300px 600px white, 1500px 400px white;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+/* Floating glowing orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.6;
+  animation: float 10s ease-in-out infinite alternate;
+}
+
+.orb:nth-child(1) {
+  width: 300px;
+  height: 300px;
+  background: #ff00cc;
+  top: -100px;
+  left: -100px;
+}
+
+.orb:nth-child(2) {
+  width: 250px;
+  height: 250px;
+  background: #00f5ff;
+  bottom: -80px;
+  right: -80px;
+  animation-delay: 3s;
+}
+
+@keyframes float {
+  from { transform: translateY(0px) scale(1); }
+  to { transform: translateY(80px) scale(1.2); }
+}
+
+/* Glass Card */
+.card {
+  position: relative;
+  width: 360px;
+  padding: 50px 40px;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(255,255,255,0.2);
+  text-align: center;
+  color: white;
+  animation: cardFloat 6s ease-in-out infinite;
+}
+
+/* Neon animated border */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 25px;
+  background: linear-gradient(45deg, #ff00cc, #3333ff, #00f5ff, #ff00cc);
+  background-size: 400%;
+  z-index: -1;
+  animation: borderGlow 8s linear infinite;
+}
+
+@keyframes borderGlow {
+  0% { background-position: 0%; }
+  100% { background-position: 400%; }
+}
+
+@keyframes cardFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.card h1 {
+  font-size: 26px;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+}
+
+.card p {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-bottom: 30px;
+}
+
+/* Shimmer Button */
+.button {
+  position: relative;
+  padding: 12px 35px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  color: white;
+  background: linear-gradient(90deg, #ff00cc, #3333ff);
+  overflow: hidden;
+  transition: 0.4s;
+  box-shadow: 0 0 25px rgba(255, 0, 204, 0.5);
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: rgba(255,255,255,0.3);
+  transform: skewX(-25deg);
+  transition: 0.6s;
+}
+
+.button:hover::before {
+  left: 150%;
+}
+
+.button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 50px rgba(51, 51, 255, 0.9);
+}
+
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+<div class="orb"></div>
+<div class="orb"></div>
+
+<div class="card">
+  <h1>Cosmic Experience</h1>
+  <p>Pure CSS. No JavaScript. Just smooth futuristic vibes.</p>
+  <button class="button">Enter Universe</button>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>javascript4</title>
+</head>
+<body>
+    <h1>JavaScript Events</h1>
+    <h2>The keydown Event</h2>
+    <input type="text" id="k" placeholder="Press a key here!">
+    <p id="demo"></p>
+    <script>
+        const k = document.getElementById('k');
+        // let k listen for the keydown
+        k.addEventListener("keydown", function (event){
+            document.getElementById("demo").innerHTML = "You pressed:" + event.key;
+        });
+    </script>
+</body>
+</html>

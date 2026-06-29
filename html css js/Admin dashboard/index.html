@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+</head>
+<body>
+    
+    <section id="menu">
+        <div class="logo">
+            <img src="images/logo.png" alt="">
+            <h2>Dynamic</h2>
+        </div>
+
+        <div class="items">
+            <li><i class="fas fa-chart-pie"></i><a href="#">Dashboard</a></li>
+            <li><i class="fab fa-uikit"></i><a href="#">UI Elements</a></li>
+            <li><i class="fas fa-th-large"></i><a href="#">Tables</a></li>
+            <li><i class="fas fa-edit"></i><a href="#">Forms</a></li>
+            <li><i class="fab fa-cc-visa"></i><a href="#">Cards</a></li>
+            <li><i class="fas fa-hamburger"></i><a href="#">Modal</a></li>
+            <li><i class="fas fa-chart-line"></i><a href="#">Blank</a></li>
+        </div>
+    </section>
+
+    <section id="interface">
+        <div class="navigation">
+            <div class="n1">
+                <div>
+                    <i id="menu-btn" class="fas fa-bars"></i>
+                </div>
+                <div class="search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search">
+                </div>
+            </div>
+            <div class="profile">
+                <i class="fas fa-bell"></i>
+                <img src="images/1.jpg" alt="">
+            </div>
+        </div>
+
+        <h3 class="i-name">
+            Dashboard
+        </h3>
+
+        <div class="values">
+            <div class="val-box">
+                <i class="fas fa-users"></i>
+                <div>
+                    <h3>8,267</h3>
+                    <span>New Users</span>
+                </div>
+            </div>
+            <div class="val-box">
+                <i class="fas fa-shopping-cart"></i>
+                <div>
+                    <h3>200,521</h3>
+                    <span>Total Orders</span>
+                </div>
+            </div>
+            <div class="val-box">
+                <i class="fas fa-leaf"></i>
+                <div>
+                    <h3>215,542</h3>
+                    <span>Product Sell</span>
+                </div>
+            </div>
+            <div class="val-box">
+                <i class="fas fa-rupee-sign"></i>
+                <div>
+                    <h3>₹677.89</h3>
+                    <span>This Month</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="board">
+            <table width="100%">
+                <thead>
+                    <tr>
+                        <td>Name</td>
+                        <td>Title</td>
+                        <td>Status</td>
+                        <td>Role</td>
+                        <td></td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="people">
+                            <img src="images/1.jpg" alt="">
+                            <div class="proplr-de">
+                                <h5>Harsh Aghera</h5>
+                                <p>harsh@example.com</p>
+                            </div>
+                        </td>
+
+                        <td class="people-des">
+                            <h5>Software Engineer</h5>
+                            <p>Web dev</p>
+                        </td>
+
+                        <td class="active"><p>Active</p></td>
+
+                        <td class="role">
+                            <p>Owner</p>
+                        </td>
+
+                        <td class="edit"><a href="#">Edit</a></td>
+
+                    </tr>
+                    <tr>
+                        <td class="people">
+                            <img src="images/2.jpg" alt="">
+                            <div class="proplr-de">
+                                <h5>Darsh Aghera</h5>
+                                <p>darsh@example.com</p>
+                            </div>
+                        </td>
+
+                        <td class="people-des">
+                            <h5>Software Engineer</h5>
+                            <p>Web dev</p>
+                        </td>
+
+                        <td class="active"><p>Active</p></td>
+
+                        <td class="role">
+                            <p>Owner</p>
+                        </td>
+
+                        <td class="edit"><a href="#">Edit</a></td>
+
+                    </tr>
+                    <tr>
+                        <td class="people">
+                            <img src="images/3.jpg" alt="">
+                            <div class="proplr-de">
+                                <h5>Harshika Aghera</h5>
+                                <p>harshika@example.com</p>
+                            </div>
+                        </td>
+
+                        <td class="people-des">
+                            <h5>Software Engineer</h5>
+                            <p>Web dev</p>
+                        </td>
+
+                        <td class="active"><p>Active</p></td>
+
+                        <td class="role">
+                            <p>Owner</p>
+                        </td>
+
+                        <td class="edit"><a href="#">Edit</a></td>
+
+                    </tr>
+                    <tr>
+                        <td class="people">
+                            <img src="images/4.jpg" alt="">
+                            <div class="proplr-de">
+                                <h5>Sangharsh Aghera</h5>
+                                <p>Sangharsh@example.com</p>
+                            </div>
+                        </td>
+
+                        <td class="people-des">
+                            <h5>Software Engineer</h5>
+                            <p>Web dev</p>
+                        </td>
+
+                        <td class="active"><p>Active</p></td>
+
+                        <td class="role">
+                            <p>Owner</p>
+                        </td>
+
+                        <td class="edit"><a href="#">Edit</a></td>
+
+                    </tr>
+                    <tr>
+                        <td class="people">
+                            <img src="images/5.jpg" alt="">
+                            <div class="proplr-de">
+                                <h5>Maharshi Aghera</h5>
+                                <p>maharshi@example.com</p>
+                            </div>
+                        </td>
+
+                        <td class="people-des">
+                            <h5>Software Engineer</h5>
+                            <p>Web dev</p>
+                        </td>
+
+                        <td class="active"><p>Active</p></td>
+
+                        <td class="role">
+                            <p>Owner</p>
+                        </td>
+
+                        <td class="edit"><a href="#">Edit</a></td>
+
+                    </tr>
+                    <tr>
+                        <td class="people">
+                            <img src="images/6.jpg" alt="">
+                            <div class="proplr-de">
+                                <h5>Ram Aghera</h5>
+                                <p>ram@example.com</p>
+                            </div>
+                        </td>
+
+                        <td class="people-des">
+                            <h5>Software Engineer</h5>
+                            <p>Web dev</p>
+                        </td>
+
+                        <td class="active"><p>Active</p></td>
+
+                        <td class="role">
+                            <p>Owner</p>
+                        </td>
+
+                        <td class="edit"><a href="#">Edit</a></td>
+
+                    </tr>
+                    <tr>
+                        <td class="people">
+                            <img src="images/1.jpg" alt="">
+                            <div class="proplr-de">
+                                <h5>Arun Verma</h5>
+                                <p>arun@example.com</p>
+                            </div>
+                        </td>
+
+                        <td class="people-des">
+                            <h5>Software Engineer</h5>
+                            <p>Web dev</p>
+                        </td>
+
+                        <td class="active"><p>Active</p></td>
+
+                        <td class="role">
+                            <p>Owner</p>
+                        </td>
+
+                        <td class="edit"><a href="#">Edit</a></td>
+
+                    </tr>
+                    <tr>
+                        <td class="people">
+                            <img src="images/2.jpg" alt="">
+                            <div class="proplr-de">
+                                <h5>Rishabh Aghera</h5>
+                                <p>rishabh@example.com</p>
+                            </div>
+                        </td>
+
+                        <td class="people-des">
+                            <h5>Software Engineer</h5>
+                            <p>Web dev</p>
+                        </td>
+
+                        <td class="active"><p>Active</p></td>
+
+                        <td class="role">
+                            <p>Owner</p>
+                        </td>
+
+                        <td class="edit"><a href="#">Edit</a></td>
+
+                    </tr>
+                    <tr>
+                        <td class="people">
+                            <img src="images/3.jpg" alt="">
+                            <div class="proplr-de">
+                                <h5>Hansika Aghera</h5>
+                                <p>hansika@example.com</p>
+                            </div>
+                        </td>
+
+                        <td class="people-des">
+                            <h5>Software Engineer</h5>
+                            <p>Web dev</p>
+                        </td>
+
+                        <td class="active"><p>Active</p></td>
+
+                        <td class="role">
+                            <p>Owner</p>
+                        </td>
+
+                        <td class="edit"><a href="#">Edit</a></td>
+
+                    </tr>
+                    <tr>
+                        <td class="people">
+                            <img src="images/4.jpg" alt="">
+                            <div class="proplr-de">
+                                <h5>Hans Aghera</h5>
+                                <p>hans@example.com</p>
+                            </div>
+                        </td>
+
+                        <td class="people-des">
+                            <h5>Software Engineer</h5>
+                            <p>Web dev</p>
+                        </td>
+
+                        <td class="active"><p>Active</p></td>
+
+                        <td class="role">
+                            <p>Owner</p>
+                        </td>
+
+                        <td class="edit"><a href="#">Edit</a></td>
+
+                    </tr>
+                    <tr>
+                        <td class="people">
+                            <img src="images/5.jpg" alt="">
+                            <div class="proplr-de">
+                                <h5>Rita Aghera</h5>
+                                <p>rita@example.com</p>
+                            </div>
+                        </td>
+
+                        <td class="people-des">
+                            <h5>Software Engineer</h5>
+                            <p>Web dev</p>
+                        </td>
+
+                        <td class="active"><p>Active</p></td>
+
+                        <td class="role">
+                            <p>Owner</p>
+                        </td>
+
+                        <td class="edit"><a href="#">Edit</a></td>
+
+                    </tr>
+                    <tr>
+                        <td class="people">
+                            <img src="images/6.jpg" alt="">
+                            <div class="proplr-de">
+                                <h5>Chetan Aghera</h5>
+                                <p>chetan@example.com</p>
+                            </div>
+                        </td>
+
+                        <td class="people-des">
+                            <h5>Software Engineer</h5>
+                            <p>Web dev</p>
+                        </td>
+
+                        <td class="active"><p>Active</p></td>
+
+                        <td class="role">
+                            <p>Owner</p>
+                        </td>
+
+                        <td class="edit"><a href="#">Edit</a></td>
+
+                    </tr>
+                    <tr>
+                        <td class="people">
+                            <img src="images/1.jpg" alt="">
+                            <div class="proplr-de">
+                                <h5>Harit Aghera</h5>
+                                <p>harit@example.com</p>
+                            </div>
+                        </td>
+
+                        <td class="people-des">
+                            <h5>Software Engineer</h5>
+                            <p>Web dev</p>
+                        </td>
+
+                        <td class="active"><p>Active</p></td>
+
+                        <td class="role">
+                            <p>Owner</p>
+                        </td>
+
+                        <td class="edit"><a href="#">Edit</a></td>
+
+                    </tr>
+                    <tr>
+                        <td class="people">
+                            <img src="images/2.jpg" alt="">
+                            <div class="proplr-de">
+                                <h5>Hitesh Aghera</h5>
+                                <p>hitesh@example.com</p>
+                            </div>
+                        </td>
+
+                        <td class="people-des">
+                            <h5>Software Engineer</h5>
+                            <p>Web dev</p>
+                        </td>
+
+                        <td class="active"><p>Active</p></td>
+
+                        <td class="role">
+                            <p>Owner</p>
+                        </td>
+
+                        <td class="edit"><a href="#">Edit</a></td>
+
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <script>
+        $('#menu-btn').click(function(){
+            $('#menu').toggleClass("active");
+        })
+    </script>
+
+</body>
+</html>

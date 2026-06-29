@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>3D Color Cube</title>
+<style>
+body{
+background:#111;
+color:white;
+font-family:Arial;
+text-align:center;
+margin-top:50px;
+}
+
+.scene{
+width:200px;
+height:200px;
+margin:80px auto;
+perspective:600px;
+}
+
+.cube{
+width:200px;
+height:200px;
+position:relative;
+transform-style:preserve-3d;
+animation:rotate 6s infinite linear;
+}
+
+.face{
+position:absolute;
+width:200px;
+height:200px;
+background:#ff4444;
+border:2px solid white;
+opacity:0.9;
+}
+
+.front{ transform: rotateY(0deg) translateZ(100px); }
+.back{ transform: rotateY(180deg) translateZ(100px); }
+.right{ transform: rotateY(90deg) translateZ(100px); }
+.left{ transform: rotateY(-90deg) translateZ(100px); }
+.top{ transform: rotateX(90deg) translateZ(100px); }
+.bottom{ transform: rotateX(-90deg) translateZ(100px); }
+
+@keyframes rotate{
+0%{ transform: rotateX(0deg) rotateY(0deg); }
+100%{ transform: rotateX(360deg) rotateY(360deg); }
+}
+
+button{
+padding:12px 25px;
+font-size:16px;
+background:#00c3ff;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0096c7;
+}
+</style>
+<script>
+function randomColor(){
+
+let letters = "0123456789ABCDEF";
+let color = "#";
+
+for(let i = 0; i < 6; i++){
+color += letters[Math.floor(Math.random()*16)];
+}
+
+return color;
+
+}
+
+function changeColors(){
+
+let faces = document.querySelectorAll(".face");
+
+faces.forEach(face => {
+face.style.background = randomColor();
+});
+
+}
+</script>
+</head>
+
+<body>
+
+<h1>🎨 3D Color Generator</h1>
+
+<div class="scene">
+<div class="cube" id="cube">
+
+<div class="face front"></div>
+<div class="face back"></div>
+<div class="face right"></div>
+<div class="face left"></div>
+<div class="face top"></div>
+<div class="face bottom"></div>
+
+</div>
+</div>
+
+<button onclick="changeColors()">Change Colors</button>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
+
+

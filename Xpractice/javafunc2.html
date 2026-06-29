@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>javafunc</title>
+</head>
+<body>
+    <form>
+        <select id="myselect" size="8">
+            <option >Apple</option>
+            <option >Pear</option>
+            <option >Banana</option>
+            <option >Orange</option>
+        </select>
+    </form>
+    <br>
+    <p>Click the button to add a "Kiwi" option at the end of the dropdown list.</p>
+    <input type="text" id="fruit">
+    <button type="button" onclick="myFunction()">Insert Option</button>
+
+    <script>
+        function myFunction(){
+            var x = document.getElementById('myselect');
+            var option = document.createElement("option");
+            option.text = document.getElementById('fruit').value;
+            x.add(option);
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Catch the Box Game</title>
+<style>
+    body{
+font-family:Arial;
+text-align:center;
+background:#222;
+color:white;
+}
+
+#gameArea{
+width:600px;
+height:400px;
+background:#333;
+margin:30px auto;
+position:relative;
+border-radius:10px;
+}
+
+#box{
+width:50px;
+height:50px;
+background:#ff4444;
+position:absolute;
+cursor:pointer;
+border-radius:8px;
+transition:0.2s;
+}
+
+#box:hover{
+transform:scale(1.1);
+}
+</style>
+
+
+</head>
+
+<body>
+
+<h1>🎮 Catch the Box!</h1>
+<h2>Score: <span id="score">0</span></h2>
+
+<div id="gameArea">
+<div id="box"></div>
+</div>
+<script>
+    let box = document.getElementById("box");
+let scoreDisplay = document.getElementById("score");
+
+let score = 0;
+
+function moveBox(){
+
+let gameArea = document.getElementById("gameArea");
+
+let maxX = gameArea.clientWidth - box.clientWidth;
+let maxY = gameArea.clientHeight - box.clientHeight;
+
+let randomX = Math.floor(Math.random()*maxX);
+let randomY = Math.floor(Math.random()*maxY);
+
+box.style.left = randomX + "px";
+box.style.top = randomY + "px";
+
+}
+
+box.onclick = function(){
+
+score++;
+scoreDisplay.innerText = score;
+
+moveBox();
+
+}
+
+moveBox();
+</script>
+</body>
+</html>
+

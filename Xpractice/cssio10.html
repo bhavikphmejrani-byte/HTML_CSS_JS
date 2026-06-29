@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cssi10</title>
+    <style>
+        /* the modal (background) */
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        h1{
+            text-align: center;
+            padding: 20px;
+        }
+
+        .gallery{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            padding: 0px 15px;
+        }
+
+        .gallery-item{
+            position: relative;
+            width: calc(25% - 20px);
+            height: auto;
+            margin: 10px;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover{
+            transform: scale(1.1);
+        }
+
+        .modal{
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease;
+        }
+
+        /* modal content (image) */
+        .modal-content{
+            position: relative;
+            width: 90%;
+            height: auto;
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 5px;
+            overflow: hidden;
+            animation: zoomIn 0.5s;
+        }
+
+        @keyframes zoomIn{
+            from{
+                transform: scale(0.6);
+            }
+            to{
+                transform: scale(1);
+            }
+        }
+
+        .modal.show{
+            display: flex;
+            opacity: 1;
+        }
+
+        /* close button */
+        .close{
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: #fff;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        /* caption of modal image */
+        .caption{
+            position: absolute;
+            bottom: 15px;
+            width: 100%;
+            text-align: center;
+            color: #fff;
+            font-size: 24px;
+        }
+
+        @media screen and (max-width: 768px){
+            .gallery-item{
+                width: calc(50% - 20px);
+            }
+        }
+
+        @media screen and (max-width: 480px){
+            .gallery-item{
+                width: calc(100% - 20px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Responsive Modal Images</h1>
+
+    <div class="gallery">
+
+        <img src="images.png" alt="images" class="gallery-item" onclick="openModal('modal1','images')" width="600" height="400">
+        <img src="images.jfif" alt="images2" class="gallery-item" onclick="openModal('modal2','images2')" width="600" height="400">
+        <img src="home.png" alt="home" class="gallery-item" onclick="openModal('modal3','home')" width="600" height="400">
+        <img src="dna.png" alt="dna" class="gallery-item" onclick="openModal('modal4','dna')" width="600" height="400">
+
+    </div>
+
+    <div class="modal" id="modal1">
+        <span class="close" onclick="closeModal('modal1')">&times;</span>
+        <img src="images.png" alt="images" class="modal-content" width="600" height="400">
+        <div class="caption"></div>
+    </div>
+    <div class="modal" id="modal2">
+        <span class="close" onclick="closeModal('modal2')">&times;</span>
+        <img src="images.jfif" alt="images2" class="modal-content" width="600" height="400">
+        <div class="caption"></div>
+    </div>
+    <div class="modal" id="modal3">
+        <span class="close" onclick="closeModal('modal3')">&times;</span>
+        <img src="home.png" alt="home" class="modal-content" width="600" height="400">
+        <div class="caption"></div>
+    </div>
+    <div class="modal" id="modal4">
+        <span class="close" onclick="closeModal('modal4')">&times;</span>
+        <img src="dna.png" alt="dna" class="modal-content" width="600" height="400">
+        <div class="caption"></div>
+    </div>
+
+    <script>
+
+        function openModal(modalId, caption){
+            let modal = document.getElementById(modalId);
+            modal.style.display="flex";
+            modal.classList.add("show");
+            let message = modal.querySelector(".caption");
+            message.innerText = caption;
+        }
+
+        function closeModal(modalId){
+            let modal = document.getElementById(modalId);
+            modal.classList.remove("show");
+            setTimeout(function(){
+                modal.style.display = "none";
+                modal.querySelector(".captioon").innerText = "";
+            }, 300);
+        }
+
+    </script>
+</body>
+</html>

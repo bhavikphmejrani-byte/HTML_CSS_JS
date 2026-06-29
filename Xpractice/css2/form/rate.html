@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+select{appearance:none;
+border:1px solid black;
+text-align:center;
+padding-left:5px;
+padding-right:5px;
+}
+span{border:1px solid black;
+margin-right:5px;
+padding-left:5px;
+padding-right:5px;
+}
+</style>
+</head>
+<body>
+
+<br><br>
+<p> 
+No.<select id="item">
+<option>Select No.</option>
+<option value="Toys">1</option>
+<option value="Cars">2</option>
+<option value="TV">3</option>
+<option value="Boat">4</option>
+<option value="Iphone">5</option>
+<option value="Samsung">6</option>
+<option value="Cotton">7</option>
+<option value="Textiles">8</option>
+<option value="Crafting">9</option>
+<option value="Laptop">10</option>
+<option value="Furniture">11</option>
+<option value="Tshirts">12</option>
+</select>
+
+<select id="box2">
+<option value="sansui" ></option>
+</select>
+Items : <span class="op"></span>
+<button onclick="selOpt()">Show</button> 
+</p>
+<script>
+function selOpt() {
+ selEl = document.querySelector('#item');
+         op = selEl.value;
+         document.querySelector('.op').textContent = op;
+		 }
+		 
+item.onchange = function(){
+    document.getElementById("box2").value = this.value;
+};
+</script>
+</body>
+</html>

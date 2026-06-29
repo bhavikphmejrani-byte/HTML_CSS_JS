@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Floating Neon Orb</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #1c1c1c);
+        background-size: 400% 400%;
+        animation: gradientMove 12s ease infinite;
+    }
+
+    .orb {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, #00f5ff, #0066ff);
+        box-shadow:
+            0 0 30px #00f5ff,
+            0 0 60px #0066ff,
+            0 0 90px #00f5ff;
+        animation: float 4s ease-in-out infinite,
+                   pulse 3s ease-in-out infinite;
+    }
+
+    /* Floating motion */
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0px);
+        }
+        50% {
+            transform: translateY(-30px);
+        }
+    }
+
+    /* Glow pulsing */
+    @keyframes pulse {
+        0%, 100% {
+            box-shadow:
+                0 0 30px #00f5ff,
+                0 0 60px #0066ff,
+                0 0 90px #00f5ff;
+        }
+        50% {
+            box-shadow:
+                0 0 50px #00f5ff,
+                0 0 100px #0066ff,
+                0 0 150px #00f5ff;
+        }
+    }
+
+    /* Background movement */
+    @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="orb"></div>
+
+</body>
+</html>

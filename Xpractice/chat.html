@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time Awareness</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        transition: background 1s ease;
+        background: linear-gradient(to top, #1e3c72, #2a5298);
+        color: white;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 30px;
+        border-radius: 15px;
+        width: 320px;
+        text-align: center;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+        margin: 0;
+        font-size: 24px;
+    }
+
+    .time {
+        font-size: 40px;
+        margin: 15px 0;
+    }
+
+    .progress-container {
+        background: rgba(255,255,255,0.2);
+        border-radius: 20px;
+        overflow: hidden;
+        height: 10px;
+        margin-top: 15px;
+    }
+
+    .progress-bar {
+        height: 100%;
+        width: 0%;
+        background: #00ffcc;
+        transition: width 1s linear;
+    }
+
+    .percent {
+        margin-top: 8px;
+        font-size: 14px;
+        opacity: 0.8;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1 id="greeting">Hello</h1>
+    <div class="time" id="time">00:00:00</div>
+    
+    <div class="progress-container">
+        <div class="progress-bar" id="progress"></div>
+    </div>
+    <div class="percent" id="percent">0% of your day completed</div>
+</div>
+
+<script>
+function updateTime() {
+    const now = new Date();
+
+    const hours = now.getHours();
+    const minutes = now.getMinutes();
+    const seconds = now.getSeconds();
+
+    // Format time
+    const formattedTime = 
+        String(hours).padStart(2, '0') + ":" +
+        String(minutes).padStart(2, '0') + ":" +
+        String(seconds).padStart(2, '0');
+
+    document.getElementById("time").textContent = formattedTime;
+
+    // Greeting
+    let greeting;
+    if (hours < 12) greeting = "Good Morning ☀️";
+    else if (hours < 18) greeting = "Good Afternoon 🌤";
+    else greeting = "Good Evening 🌙";
+
+    document.getElementById("greeting").textContent = greeting;
+
+    // Day progress calculation
+    const totalSecondsInDay = 24 * 60 * 60;
+    const secondsPassed = hours * 3600 + minutes * 60 + seconds;
+    const percent = ((secondsPassed / totalSecondsInDay) * 100).toFixed(2);
+
+    document.getElementById("progress").style.width = percent + "%";
+    document.getElementById("percent").textContent = percent + "% of your day completed";
+
+    // Background change
+    if (hours < 12) {
+        document.body.style.background = "linear-gradient(to top, #56ccf2, #2f80ed)";
+    } else if (hours < 18) {
+        document.body.style.background = "linear-gradient(to top, #f2994a, #f2c94c)";
+    } else {
+        document.body.style.background = "linear-gradient(to top, #141e30, #243b55)";
+    }
+}
+
+// Update every second
+setInterval(updateTime, 1000);
+updateTime();
+</script>
+
+</body>
+</html>
